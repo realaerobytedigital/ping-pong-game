@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Pong — Arcade Classic</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pong home"><span class="brand-mark" aria-hidden="true">▮</span> PONG</a>
+      <p class="tagline">A little friendly competition.</p>
+      <button id="sound-button" class="icon-button" type="button" aria-label="Turn sound off" title="Toggle sound">♫ <span>Sound on</span></button>
+    </header>
+
+    <section class="game-card" aria-label="Pong game">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">ARCADE CLASSIC</p>
+          <h1>Ready, player one?</h1>
+        </div>
+        <div class="match-status"><span class="live-dot" aria-hidden="true"></span><span id="status">Match in progress</span></div>
+      </div>
+
+      <div class="scoreboard" aria-label="Scoreboard">
+        <div class="score-side player-score"><span class="player-label">YOU</span><strong id="player-score" aria-label="Your score">0</strong></div>
+        <div class="score-divider"><span>FIRST TO 7</span><span class="versus">:</span></div>
+        <div class="score-side computer-score"><strong id="computer-score" aria-label="Computer score">0</strong><span class="player-label">COMPUTER</span></div>
+      </div>
+
+      <div class="court-wrap">
+        <canvas id="game" width="900" height="500" aria-label="Pong court. Move your paddle with your mouse or the up and down arrow keys." tabindex="0">
+          Your browser does not support the canvas element. Use the up and down arrow keys to play Pong.
+        </canvas>
+        <div id="overlay" class="overlay" aria-live="polite" hidden>
+          <div class="overlay-card"><span class="overlay-kicker">MATCH POINT</span><h2 id="overlay-title">You win!</h2><p id="overlay-message">Nice game.</p><button id="play-again" class="primary-button" type="button">Play again <span aria-hidden="true">↗</span></button></div>
+        </div>
+      </div>
+
+      <footer class="game-footer">
+        <div class="controls"><span class="keycap">↑</span><span class="keycap">↓</span><span>Move your paddle</span><span class="control-separator">·</span><span class="mouse-icon" aria-hidden="true">↕</span><span>or move your mouse</span></div>
+        <button id="pause-button" class="text-button" type="button"><span aria-hidden="true">Ⅱ</span> Pause</button>
+      </footer>
+    </section>
+    <p class="page-note">The first player to score 7 points wins. Good luck!</p>
+  </main>
+</body>
+</html>
